@@ -257,9 +257,49 @@
         .example-box {
             background-color: #f8f9fa;
             border-left: 4px solid #3b82f6;
-            padding: 10px;
-            margin: 10px 0;
+            padding: 12px;
+            margin: 12px 0;
             border-radius: 4px;
+            line-height: 1.6;
+        }
+        .example-box div {
+            margin-bottom: 8px;
+        }
+        .example-box div:last-child {
+            margin-bottom: 0;
+        }
+        .highlight {
+            background-color: #fef3cd;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .key-term {
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .mnemonic {
+            background-color: #e0f2fe;
+            border-left: 4px solid #0ea5e9;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+            line-height: 1.6;
+        }
+        .formula-box {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+            line-height: 1.6;
+        }
+        .tip-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+            line-height: 1.6;
         }
     </style>
 </head>
@@ -337,14 +377,22 @@
     <div id="messageBox" class="message-box"></div>
 
     <script>
-        // --- Flashcard Data for Grade 11 Chemistry ---
+        // --- Combined Flashcard Data for Grade 11 Chemistry ---
         const flashcardData = [
             {
-                "topic": "1. Chemical Bonding",
+                "topic": "1. Atomic Combinations & Bonding",
                 "cards": [
                     {
                         "front": "What is a chemical bond?",
                         "back": "A chemical bond is the physical process that causes atoms to be attracted together and to be bound in new compounds."
+                    },
+                    {
+                        "front": "Why do atoms bond?",
+                        "back": "Atoms bond to try to fill their outer valence shell, like noble gases which have full valence shells."
+                    },
+                    {
+                        "front": "What are the three forces that act between atoms?",
+                        "back": "<div>1. Attractive forces between positive nucleus and negative electrons</div><div>2. Repulsive forces between like-charged electrons</div><div>3. Repulsion between like-charged nuclei</div>"
                     },
                     {
                         "front": "What are Lewis diagrams?",
@@ -355,16 +403,32 @@
                         "back": "A covalent bond is a form of chemical bond where pairs of electrons are shared between two atoms."
                     },
                     {
+                        "front": "What are single, double, and triple bonds?",
+                        "back": "<div><span class='key-term'>Single bond</span>: one electron pair shared</div><div><span class='key-term'>Double bond</span>: two electron pairs shared</div><div><span class='key-term'>Triple bond</span>: three electron pairs shared</div>"
+                    },
+                    {
                         "front": "What is a dative covalent bond?",
-                        "back": "A dative covalent bond is a description of covalent bonding that occurs between two atoms in which both electrons shared in the bond come from the same atom."
+                        "back": "<div>A dative covalent bond is a description of covalent bonding that occurs between two atoms in which both electrons shared in the bond come from the same atom.</div><div class='example-box'><div><strong>Examples:</strong></div><div>Hydronium ion ($\\text{H}_3\\text{O}^+$)</div><div>Ammonium ion ($\\text{NH}_4^+$)</div></div>"
+                    },
+                    {
+                        "front": "What is the VSEPR theory?",
+                        "back": "Valence Shell Electron Pair Repulsion theory is a model in chemistry used to predict the shape of individual molecules. VSEPR is based upon minimizing the extent of the electron-pair repulsion around the central atom being considered."
                     },
                     {
                         "front": "What is electronegativity?",
                         "back": "Electronegativity is a chemical property which describes the power of an atom to attract electrons towards itself in a chemical."
                     },
                     {
-                        "front": "What is the VSEPR theory?",
-                        "back": "Valence shell electron pair repulsion (VSEPR) theory is a model in chemistry, which is used to predict the shape of individual molecules. VSEPR is based upon minimising the extent of the electron-pair repulsion around the central atom being considered."
+                        "front": "What is the difference between polar and non-polar covalent bonds?",
+                        "back": "<div><span class='key-term'>Polar covalent bonds</span>: between non-identical atoms</div><div><span class='key-term'>Non-polar covalent bonds</span>: between identical atoms or atoms with the same electronegativity</div>"
+                    },
+                    {
+                        "front": "What are the 5 ideal VSEPR shapes (no lone pairs)?",
+                        "back": "<div><strong>AX₂:</strong> Linear (e.g., CO₂, BeCl₂)</div><div><strong>AX₃:</strong> Trigonal Planar (e.g., BF₃)</div><div><strong>AX₄:</strong> Tetrahedral (e.g., CH₄)</div><div><strong>AX₅:</strong> Trigonal Bipyramidal (e.g., PCl₅)</div><div><strong>AX₆:</strong> Octahedral (e.g., SF₆)</div>"
+                    },
+                    {
+                        "front": "How do I know if a molecule is polar or non-polar?",
+                        "back": "<div>It depends on two things:</div><div>1. <strong>Bond Polarity:</strong> Are there polar bonds (different electronegativity)?</div><div>2. <strong>Molecular Shape:</strong> Is the molecule symmetrical?</div><div class='example-box'><div><strong>Examples:</strong></div><div>Symmetrical + Polar Bonds → Non-polar molecule (e.g., CO₂)</div><div>Asymmetrical + Polar Bonds → Polar molecule (e.g., H₂O)</div></div>"
                     }
                 ]
             },
@@ -377,11 +441,11 @@
                     },
                     {
                         "front": "What are the five types of intermolecular forces?",
-                        "back": "1. Ion-dipole forces<br>2. Ion-induced dipole forces<br>3. Dipole-dipole forces<br>4. Dipole-induced dipole forces<br>5. Induced dipole forces"
+                        "back": "<div>1. Ion-dipole forces</div><div>2. Ion-induced dipole forces</div><div>3. Dipole-dipole forces</div><div>4. Dipole-induced dipole forces</div><div>5. Induced dipole forces</div>"
                     },
                     {
                         "front": "What are van der Waals forces?",
-                        "back": "Dipole-dipole forces, dipole-induced dipole forces and induced dipole forces are collectively called van der Waals' forces."
+                        "back": "Dipole-dipole forces, dipole-induced dipole forces and induced dipole forces are collectively called van der Waals forces."
                     },
                     {
                         "front": "What are hydrogen bonds?",
@@ -394,73 +458,129 @@
                     {
                         "front": "What is viscosity?",
                         "back": "Viscosity is the resistance to flow of a liquid. Substances that are very viscous have larger molecules and stronger intermolecular forces than substances with smaller molecules."
+                    },
+                    {
+                        "front": "What is density?",
+                        "back": "Density is a measure of the mass in a unit volume. Solids have strong intermolecular forces and so have more molecules in one unit volume."
+                    },
+                    {
+                        "front": "What are the 3 main types of Intermolecular Forces (IMFs)?",
+                        "back": "<div>1. <strong>London (Dispersion) Forces:</strong> Weakest. In ALL molecules (non-polar and polar).</div><div>2. <strong>Dipole-Dipole Forces:</strong> Stronger. Only between polar molecules.</div><div>3. <strong>Hydrogen Bonds:</strong> Strongest IMF. A special, strong dipole-dipole force (H bonded to N, O, or F).</div>"
+                    },
+                    {
+                        "front": "Rank the forces and bonds by strength (strongest to weakest).",
+                        "back": "<div>Covalent/Ionic Bonds (Intra) > Hydrogen Bonds (Inter) > Dipole-Dipole (Inter) > London Forces (Inter)</div>"
+                    },
+                    {
+                        "front": "How do strong IMFs affect properties like boiling point?",
+                        "back": "<div><strong>Stronger IMFs</strong> = more energy needed to pull molecules apart. This leads to:</div><div>• <strong>High</strong> Boiling Point</div><div>• <strong>High</strong> Melting Point</div><div>• <strong>Low</strong> Evaporation Rate</div><div>• <strong>High</strong> Viscosity</div>"
                     }
                 ]
             },
             {
-                "topic": "3. Ideal Gases",
+                "topic": "3. Ideal Gases & Thermal Properties",
                 "cards": [
                     {
                         "front": "What is the kinetic theory of gases?",
                         "back": "The kinetic theory of gases states that gases are made up of constantly moving particles that have attractive forces between them."
                     },
                     {
-                        "front": "What is Boyle's law?",
-                        "back": "Boyle's law states that the pressure of a fixed quantity of gas is inversely proportional to the volume it occupies so long as the temperature remains constant. $pV = k$ or $p_1 V_1 = p_2 V_2$"
-                    },
-                    {
-                        "front": "What is Charles' law?",
-                        "back": "Charles' law states that the volume of an enclosed sample of gas is directly proportional to its Kelvin temperature provided the pressure and amount of gas remains constant. $\\frac{V}{T} = k$ or $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$"
-                    },
-                    {
-                        "front": "What is the general gas equation?",
-                        "back": "The general gas equation is $\\frac{pV}{T} = k$, or $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$"
-                    },
-                    {
-                        "front": "What is the ideal gas equation?",
-                        "back": "The ideal gas equation is $pV = nRT$, where R is the universal gas constant (8.314 J·K⁻¹·mol⁻¹)"
+                        "front": "What is an ideal gas?",
+                        "back": "An ideal gas has identical particles of zero volume, with no intermolecular forces between the particles. The atoms or molecules in an ideal gas move at the same speed."
                     },
                     {
                         "front": "How does a real gas differ from an ideal gas?",
                         "back": "A real gas behaves like an ideal gas, except at high pressures and low temperatures. At low temperatures, the forces between molecules become significant and the gas will liquefy. At high pressures, the volume of the particles becomes significant."
+                    },
+                    {
+                        "front": "What is Boyle's Law?",
+                        "back": "<div class='formula-box'>Boyle's Law: $pV = k$ or $p_1V_1 = p_2V_2$</div><div>Pressure of a fixed quantity of gas is inversely proportional to volume at constant temperature.</div>"
+                    },
+                    {
+                        "front": "What is Charles' Law?",
+                        "back": "<div class='formula-box'>Charles' Law: $\\frac{V}{T} = k$ or $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$</div><div>Volume of an enclosed gas is directly proportional to its Kelvin temperature at constant pressure.</div>"
+                    },
+                    {
+                        "front": "What is the pressure-temperature relationship?",
+                        "back": "<div class='formula-box'>Pressure-Temperature: $\\frac{p}{T} = k$ or $\\frac{p_1}{T_1} = \\frac{p_2}{T_2}$</div><div>Pressure of a fixed mass of gas is directly proportional to its temperature at constant volume.</div>"
+                    },
+                    {
+                        "front": "How do you convert between Celsius and Kelvin?",
+                        "back": "<div class='formula-box'>$T_K = T_C + 273$</div>"
+                    },
+                    {
+                        "front": "What is the general gas equation?",
+                        "back": "<div class='formula-box'>General Gas Equation: $\\frac{pV}{T} = k$ or $\\frac{p_1V_1}{T_1} = \\frac{p_2V_2}{T_2}$</div>"
+                    },
+                    {
+                        "front": "What is Avogadro's Law?",
+                        "back": "Avogadro's Law states that equal volumes of gases, at the same temperature and pressure, contain the same number of molecules."
+                    },
+                    {
+                        "front": "What is the ideal gas equation?",
+                        "back": "<div class='formula-box'>Ideal Gas Equation: $pV = nRT$</div><div>Where R = 8.314 J·K⁻¹·mol⁻¹</div><div class='tip-box'><div><strong>Important:</strong> Use SI units:</div><div>• Volume in m³</div><div>• Pressure in Pa</div><div>• Temperature in K</div></div>"
+                    },
+                    {
+                        "front": "What is the #1 rule for the Ideal Gas Law ($PV=nRT$)?",
+                        "back": "<div><strong>Units!</strong> You <em>must</em> use the correct SI units for R = 8.314:</div><div>• <strong>P:</strong> Pressure in <strong>Pascals (Pa)</strong></div><div>• <strong>V:</strong> Volume in <strong>cubic meters (m³)</strong></div><div>• <strong>T:</strong> Temperature in <strong>Kelvin (K)</strong></div>"
                     }
                 ]
             },
             {
-                "topic": "4. Quantitative Chemistry",
+                "topic": "4. Quantitative Chemistry (Stoichiometry)",
                 "cards": [
                     {
                         "front": "What is the molar volume of a gas at STP?",
-                        "back": "The volume of one mole of gas at STP is 22.4 dm³"
+                        "back": "<div>The volume of one mole of gas at STP is <span class='key-term'>22.4 dm³</span></div><div class='formula-box'>For any number of moles: $V_g = 22.4n_g$</div>"
                     },
                     {
-                        "front": "What is the formula for concentration?",
-                        "back": "Concentration is calculated using $c = \\frac{n}{V}$, where c is concentration (in mol·dm⁻³), n is number of moles, and V is volume (in dm³)"
+                        "front": "What is the volume relationship for two gases in a reaction?",
+                        "back": "<div class='formula-box'>$V_A = \\frac{a}{b}V_B$</div><div>Where:</div><div>• $V_A$ = volume of gas A</div><div>• $V_B$ = volume of gas B</div><div>• a & b = stoichiometric coefficients</div>"
+                    },
+                    {
+                        "front": "How do you calculate concentration?",
+                        "back": "<div class='formula-box'>$c = \\frac{n}{V}$</div><div>Where:</div><div>• c = concentration (mol·dm⁻³)</div><div>• n = moles of solute</div><div>• V = volume of solution (dm³)</div>"
                     },
                     {
                         "front": "What is a standard solution?",
                         "back": "A standard solution is a solution in which the concentration is known to a high degree of precision."
                     },
                     {
+                        "front": "What is the titration formula?",
+                        "back": "<div class='formula-box'>$\\frac{c_A V_A}{a} = \\frac{c_B V_B}{b}$</div><div>Where:</div><div>• c = concentration</div><div>• V = volume</div><div>• a & b = stoichiometric coefficients</div>"
+                    },
+                    {
                         "front": "What is a limiting reagent?",
                         "back": "A limiting reagent is a reagent that is completely used up in a chemical reaction."
                     },
                     {
-                        "front": "How is percent yield calculated?",
-                        "back": "Percent yield = $\\frac{\\text{actual yield}}{\\text{theoretical yield}} \\times 100$"
+                        "front": "What is an excess reagent?",
+                        "back": "An excess reagent is a reagent that is not completely used up in a chemical reaction."
+                    },
+                    {
+                        "front": "How do you calculate percent yield?",
+                        "back": "<div class='formula-box'>Percent yield = $\\frac{\\text{actual yield}}{\\text{theoretical yield}} \\times 100$</div>"
                     },
                     {
                         "front": "What is the difference between empirical and molecular formula?",
-                        "back": "The empirical formula is the simplest formula of a compound. The molecular formula is the full formula of a compound."
+                        "back": "<div><span class='key-term'>Empirical formula</span>: The simplest formula of a compound</div><div><span class='key-term'>Molecular formula</span>: The full formula of a compound</div>"
+                    },
+                    {
+                        "front": "How do you calculate percent purity?",
+                        "back": "<div class='formula-box'>Percent purity = $\\frac{\\text{mass of compound}}{\\text{mass of sample}} \\times 100$</div>"
+                    },
+                    {
+                        "front": "What are the 3 'bridges' to convert to and from moles?",
+                        "back": "<div>1. <strong>Mass (g) ↔ Moles (mol)</strong></div><div>&nbsp;&nbsp;&nbsp;&nbsp;Use: Molar Mass (M)</div><div>2. <strong>Solution Volume (dm³) ↔ Moles (mol)</strong></div><div>&nbsp;&nbsp;&nbsp;&nbsp;Use: Concentration ($c = n/V$)</div><div>3. <strong>Gas Volume (dm³) at STP ↔ Moles (mol)</strong></div><div>&nbsp;&nbsp;&nbsp;&nbsp;Use: Molar Gas Volume ($V_m = 22.4 \\text{ dm}^3/\\text{mol}$)</div>"
                     }
                 ]
             },
             {
-                "topic": "5. Energy and Chemical Changes",
+                "topic": "5. Energy & Chemical Change",
                 "cards": [
                     {
                         "front": "What happens to energy when bonds break and form?",
-                        "back": "When bonds break, energy is absorbed and when new bonds form, energy is released."
+                        "back": "<div>When bonds break, energy is <span class='key-term'>absorbed</span></div><div>When new bonds form, energy is <span class='key-term'>released</span></div>"
                     },
                     {
                         "front": "What is bond energy?",
@@ -468,15 +588,19 @@
                     },
                     {
                         "front": "What is enthalpy?",
-                        "back": "Enthalpy is a measure of the total energy of a chemical system for a given pressure and is given the symbol H."
+                        "back": "Enthalpy (H) is a measure of the total energy of a chemical system for a given pressure."
                     },
                     {
                         "front": "What is an exothermic reaction?",
-                        "back": "An exothermic reaction is one that releases energy in the form of heat or light. The energy of the products is less than the energy of the reactants. ΔH is negative."
+                        "back": "<div>An exothermic reaction releases energy in the form of heat or light</div><div>• Energy of products < Energy of reactants</div><div>• ΔH is negative</div><div class='example-box'><div><strong>Examples:</strong></div><div>Combustion, respiration</div></div>"
                     },
                     {
                         "front": "What is an endothermic reaction?",
-                        "back": "An endothermic reaction is one that absorbs energy in the form of heat or light. The energy of the products is greater than the energy of the reactants. ΔH is positive."
+                        "back": "<div>An endothermic reaction absorbs energy in the form of heat or light</div><div>• Energy of products > Energy of reactants</div><div>• ΔH is positive</div><div class='example-box'><div><strong>Examples:</strong></div><div>Photosynthesis, thermal decomposition of limestone</div></div>"
+                    },
+                    {
+                        "front": "How is ΔH calculated?",
+                        "back": "<div class='formula-box'>$\\Delta H = E_{\\text{prod}} - E_{\\text{react}}$</div>"
                     },
                     {
                         "front": "What is activation energy?",
@@ -485,57 +609,48 @@
                     {
                         "front": "What is the activated complex?",
                         "back": "The activated complex (or transition state) is the complex that exists as the bonds in the products are forming and the bonds in the reactants are breaking. This complex exists for a very short period of time and is found when the energy of the system is at its maximum."
+                    },
+                    {
+                        "front": "What is an easy way to remember the sign of ΔH?",
+                        "back": "<div class='mnemonic'><div><strong>EXO</strong>thermic = Energy <strong>EXO</strong>dus (leaves)</div><div>System's energy goes down. ΔH is <strong>Negative</strong></div><div><strong>ENDO</strong>thermic = Energy enters <strong>\"IN\"</strong>-do</div><div>System's energy goes up. ΔH is <strong>Positive</strong></div></div>"
                     }
                 ]
             },
             {
-                "topic": "6. Acids and Bases",
+                "topic": "6. Acids, Bases & Redox Reactions",
                 "cards": [
                     {
                         "front": "What is the Arrhenius definition of acids and bases?",
-                        "back": "The Arrhenius definition defines an acid as a substance that increases the concentration of hydronium ions ($\\text{H}_3\\text{O}^+$) in a solution. A base is a substance that increases the concentration of hydroxide ions ($\\text{OH}^-$) in a solution."
+                        "back": "<div>An acid increases the concentration of hydronium ions ($\\text{H}_3\\text{O}^+$) in solution</div><div>A base increases the concentration of hydroxide ions ($\\text{OH}^-$) in solution</div><div class='tip-box'>This only applies to substances in water</div>"
                     },
                     {
                         "front": "What is the Bronsted-Lowry definition of acids and bases?",
-                        "back": "A Bronsted-Lowry acid is a substance that gives away protons (hydrogen cations $\\text{H}^+$), and is therefore called a proton donor. A Bronsted-Lowry base is a substance that takes up protons (hydrogen cations $\\text{H}^+$), and is therefore called a proton acceptor."
+                        "back": "<div>A Bronsted-Lowry acid is a proton donor (gives away $\\text{H}^+$)</div><div>A Bronsted-Lowry base is a proton acceptor (takes up $\\text{H}^+$)</div>"
                     },
                     {
                         "front": "What is an amphoteric substance?",
-                        "back": "An amphoteric substance is one that can react as either an acid or base. Water ($\\text{H}_2\\text{O}$) is an example of an amphoteric substance."
+                        "back": "An amphoteric substance is one that can react as either an acid or base. <div class='example-box'><div><strong>Example:</strong></div><div>Water ($\\text{H}_2\\text{O}$)</div></div>"
                     },
                     {
                         "front": "What is an amphiprotic substance?",
-                        "back": "An amphiprotic is one that can react as either a proton donor (Bronsted-Lowry acid) or as a proton acceptor (Bronsted-Lowry base). $\\text{HCO}_3^-$ and $\\text{HSO}_4^-$ are examples of amphiprotic substances."
+                        "back": "An amphiprotic substance is one that can react as either a proton donor (Bronsted-Lowry acid) or as a proton acceptor (Bronsted-Lowry base). <div class='example-box'><div><strong>Examples:</strong></div><div>$\\text{HCO}_3^-$ and $\\text{HSO}_4^-$</div></div>"
                     },
                     {
                         "front": "What is a conjugate acid-base pair?",
-                        "back": "A conjugate acid-base pair refers to two compounds in a reaction (one reactant and one product) that transform or change into the other through the loss or gain of a proton."
+                        "back": "A conjugate acid-base pair refers to two compounds in a reaction (one reactant and one product) that transform into each other through the loss or gain of a proton."
                     },
                     {
-                        "front": "What is a neutralisation reaction?",
-                        "back": "The reaction between an acid and a base is a neutralisation reaction."
+                        "front": "What products form when an acid reacts with a metal hydroxide?",
+                        "back": "<div>A salt and water are formed</div><div class='example-box'><div><strong>Example:</strong></div><div>$\\text{KOH} + \\text{HCl} \\rightarrow \\text{KCl} + \\text{H}_2\\text{O}$</div></div>"
                     },
                     {
-                        "front": "What are indicators?",
-                        "back": "Indicators are chemical compounds that change colour depending on whether they are in an acid or in a base."
+                        "front": "What products form when an acid reacts with a metal oxide?",
+                        "back": "<div>A salt and water are formed</div><div class='example-box'><div><strong>Example:</strong></div><div>$\\text{MgO} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2\\text{O}$</div></div>"
                     },
                     {
-                        "front": "What products are formed when an acid reacts with a metal hydroxide?",
-                        "back": "When an acid reacts with a metal hydroxide, a salt and water are formed. The salt is made up of a cation from the base and an anion from the acid."
+                        "front": "What products form when an acid reacts with a metal carbonate?",
+                        "back": "<div>A salt, water and carbon dioxide are formed</div><div class='example-box'><div><strong>Example:</strong></div><div>$\\text{CaCO}_3 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{H}_2\\text{O} + \\text{CO}_2$</div></div>"
                     },
-                    {
-                        "front": "What products are formed when an acid reacts with a metal oxide?",
-                        "back": "When an acid reacts with a metal oxide, a salt and water are formed."
-                    },
-                    {
-                        "front": "What products are formed when an acid reacts with a metal carbonate?",
-                        "back": "When an acid reacts with a metal carbonate, a salt, water and carbon dioxide are formed."
-                    }
-                ]
-            },
-            {
-                "topic": "7. Redox Reactions",
-                "cards": [
                     {
                         "front": "What is oxidation?",
                         "back": "Oxidation is the loss of electrons by a molecule, atom or ion."
@@ -546,52 +661,52 @@
                     },
                     {
                         "front": "What is a redox reaction?",
-                        "back": "A redox reaction is one involving oxidation and reduction, where there is always a change in the oxidation numbers of the elements involved. Redox reactions involve the transfer of electrons from one compound to another."
+                        "back": "A redox reaction involves both oxidation and reduction, with a transfer of electrons from one compound to another. There is always a change in oxidation numbers."
                     },
                     {
                         "front": "What is an oxidation number?",
                         "back": "An oxidation number is the charge an atom would have if it was in a compound composed of ions."
                     },
                     {
-                        "front": "How do you determine if a species has been oxidized or reduced?",
-                        "back": "If the oxidation number of a species becomes more positive, the species has been oxidised and if the oxidation number of a species becomes more negative, the species has been reduced."
+                        "front": "How do you determine if oxidation or reduction occurred?",
+                        "back": "<div>If the oxidation number becomes more positive, the species has been <span class='key-term'>oxidized</span></div><div>If the oxidation number becomes more negative, the species has been <span class='key-term'>reduced</span></div>"
                     },
                     {
-                        "front": "What is a half reaction?",
-                        "back": "A half reaction is either the oxidation or reduction reaction part of a redox reaction. In the two half-reactions for a redox reaction the number of electrons donated is exactly the same as the number of electrons accepted."
+                        "front": "What are oxidizing and reducing agents?",
+                        "back": "<div>An element that is oxidized is called a <span class='key-term'>reducing agent</span></div><div>An element that is reduced is called an <span class='key-term'>oxidizing agent</span></div>"
                     },
                     {
-                        "front": "What is a reducing agent?",
-                        "back": "An element that is oxidised is called a reducing agent."
+                        "front": "How do I remember Oxidation vs. Reduction?",
+                        "back": "<div class='mnemonic'><div><strong>OIL RIG</strong></div><div><strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss (of electrons)</div><div><strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain (of electrons)</div></div>"
                     },
                     {
-                        "front": "What is an oxidising agent?",
-                        "back": "An element that is reduced is called an oxidising agent."
+                        "front": "How do I identify the Oxidizing Agent and Reducing Agent?",
+                        "back": "<div>The 'agent' is the <em>other</em> guy:</div><div>• The substance that gets <strong>Oxidized</strong> is the <strong>Reducing Agent</strong> (it causes reduction)</div><div>• The substance that gets <strong>Reduced</strong> is the <strong>Oxidizing Agent</strong> (it causes oxidation)</div>"
                     }
                 ]
             },
             {
-                "topic": "8. The Lithosphere",
+                "topic": "7. Water Chemistry",
                 "cards": [
                     {
-                        "front": "What is the lithosphere?",
-                        "back": "The lithosphere is the earth's crust and upper mantle. The crust contains non-renewable fossil fuels and minerals, and renewable soil chemicals (nutrients) needed for plant life."
+                        "front": "Why does water have unique properties?",
+                        "back": "Water has strong hydrogen bonds which hold molecules together, giving it unique properties."
                     },
                     {
-                        "front": "What are some important mining industries in South Africa?",
-                        "back": "Gold, iron, phosphate, coal, diamond, copper, platinum, zinc, chrome, asbestos and manganese mining industries."
+                        "front": "What are the unique properties of water?",
+                        "back": "<div>• High specific heat</div><div>• Absorption of infrared radiation</div><div>• Large liquid range</div><div>• High heat of vaporisation</div><div>• Less dense solid phase (ice floats)</div>"
                     },
                     {
-                        "front": "What is the environmental impact of mining?",
-                        "back": "Mining operations and mineral recovery plants have environmental impacts including land disturbance, water pollution, and air pollution from dust and emissions."
+                        "front": "Why does ice float on water?",
+                        "back": "The density of ice is less than the density of liquid water, so ice floats, forming an insulating layer that preserves aquatic life."
                     },
                     {
-                        "front": "What is the purpose of using limestone in toilets?",
-                        "back": "Limestone is used in toilets to neutralize acidity and control pH levels."
+                        "front": "How does water moderate Earth's climate?",
+                        "back": "Hydrogen bonds require a lot of energy to break, so water can absorb much energy before temperature rises. The sea acts as a heat reservoir, ensuring Earth has a moderate climate."
                     },
                     {
-                        "front": "How is gold recovered from ore?",
-                        "back": "Gold is recovered by separating the finely divided gold metal in the ore by dissolving in a sodium cyanide oxygen mixture (oxidation), then recovering the gold by precipitation (Zn) (reduction)."
+                        "front": "Why does water have a high boiling point?",
+                        "back": "Because of its polar nature and hydrogen bonding, there are strong forces between water molecules, causing a high heat of vaporization and unusually high boiling point compared to other hydrides."
                     }
                 ]
             }
