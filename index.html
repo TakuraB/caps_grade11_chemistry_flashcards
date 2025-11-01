@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 11 Chemistry Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overscroll-behavior: none;
+        }
+        .flashcard-container {
+            perspective: 1000px;
+        }
+        .flashcard {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        .flashcard-front {
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+        .flashcard-back {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            transform: rotateY(180deg);
+        }
+        .flashcard-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .flashcard-content p, .flashcard-content div {
+            font-size: 1rem;
+            line-height: 1.5;
+            text-align: center;
+            width: 100%;
+        }
+        .flashcard-content ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            text-align: left;
+        }
+        .flashcard-content li {
+            margin-bottom: 0.25rem;
+        }
+        .flashcard-face::-webkit-scrollbar {
+            width: 8px;
+        }
+        .flashcard-face::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        .flashcard-face::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+            border-radius: 10px;
+        }
+        .flashcard-face::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #059669;
+        }
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+        .btn-icon {
+            padding: 0.5rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            margin: auto;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .close-button {
+            color: #9ca3af;
+            font-size: 1.75rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #1f2937;
+            text-decoration: none;
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        .topic-button {
+            background-color: #e5e7eb;
+            color: #374151;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+        }
+        .topic-button:hover {
+            background-color: #d1d5db;
+            color: #1f2937;
+        }
+        .topic-button.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 0.5rem;
+            transition: width 0.3s ease-in-out;
+        }
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1f2937;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            transform: translateX(-50%) translateY(20px);
+        }
+        .message-box.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .math-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .math-table th, .math-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .math-table th {
+            background-color: #f2f2f2;
+        }
+        .example-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3b82f6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col items-center min-h-screen p-4 md:p-8">
+
+    <header class="w-full max-w-3xl mb-6 md:mb-10 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-blue-600">Grade 11 Chemistry Flashcards</h1>
+        <p class="text-slate-600 mt-1 md:mt-2">Master the South African CAPS Syllabus</p>
+    </header>
+
+    <div class="w-full max-w-3xl mb-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <button id="selectTopicBtn" class="btn btn-primary w-full sm:w-auto">
+            <i class="fas fa-layer-group mr-2"></i>Select Topic
+        </button>
+        <div class="flex gap-2">
+            <button id="shuffleBtn" class="btn btn-secondary btn-icon" title="Shuffle Cards">
+                <i class="fas fa-random"></i>
+            </button>
+            <button id="resetProgressBtn" class="btn btn-danger btn-icon" title="Reset Progress for this Topic">
+                <i class="fas fa-undo"></i>
+            </button>
+        </div>
+    </div>
+
+    <main class="w-full max-w-xl">
+        <div id="flashcardStats" class="text-sm text-slate-600 mb-2 text-center">
+            Select a topic to begin.
+        </div>
+        <div id="masteredProgressContainer" class="progress-bar-container mb-4 hidden">
+            <div id="masteredProgressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="flashcardContainer" class="flashcard-container">
+            <div id="flashcard" class="flashcard">
+                <div class="flashcard-face flashcard-front">
+                    <div class="flashcard-content">
+                        <h3 id="cardFrontTitle">Welcome!</h3>
+                        <p id="cardFrontContent">Select a topic to start learning.</p>
+                    </div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                    <div class="flashcard-content">
+                        <h3 id="cardBackTitle">Answer</h3>
+                        <div id="cardBackContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="navigationButtons" class="mt-6 flex justify-between items-center hidden">
+            <button id="prevCardBtn" class="btn btn-secondary">
+                <i class="fas fa-arrow-left mr-2"></i>Previous
+            </button>
+            <button id="markMasteredBtn" class="btn btn-success">
+                <i class="fas fa-check-circle mr-2"></i>Mastered
+            </button>
+            <button id="nextCardBtn" class="btn btn-primary">
+                Next<i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </main>
+
+    <div id="topicModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Select a Topic</h2>
+                <span class="close-button" id="closeModalBtn">&times;</span>
+            </div>
+            <div id="topicGrid" class="topic-grid">
+                <!-- Topic buttons will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="messageBox" class="message-box"></div>
+
+    <script>
+        // --- Flashcard Data for Grade 11 Chemistry ---
+        const flashcardData = [
+            {
+                "topic": "1. Chemical Bonding",
+                "cards": [
+                    {
+                        "front": "What is a chemical bond?",
+                        "back": "A chemical bond is the physical process that causes atoms to be attracted together and to be bound in new compounds."
+                    },
+                    {
+                        "front": "What are Lewis diagrams?",
+                        "back": "Lewis diagrams are one way of representing molecular structure. In a Lewis diagram, dots or crosses are used to represent the valence electrons around the central atom."
+                    },
+                    {
+                        "front": "What is a covalent bond?",
+                        "back": "A covalent bond is a form of chemical bond where pairs of electrons are shared between two atoms."
+                    },
+                    {
+                        "front": "What is a dative covalent bond?",
+                        "back": "A dative covalent bond is a description of covalent bonding that occurs between two atoms in which both electrons shared in the bond come from the same atom."
+                    },
+                    {
+                        "front": "What is electronegativity?",
+                        "back": "Electronegativity is a chemical property which describes the power of an atom to attract electrons towards itself in a chemical."
+                    },
+                    {
+                        "front": "What is the VSEPR theory?",
+                        "back": "Valence shell electron pair repulsion (VSEPR) theory is a model in chemistry, which is used to predict the shape of individual molecules. VSEPR is based upon minimising the extent of the electron-pair repulsion around the central atom being considered."
+                    }
+                ]
+            },
+            {
+                "topic": "2. Intermolecular Forces",
+                "cards": [
+                    {
+                        "front": "What are intermolecular forces?",
+                        "back": "Intermolecular forces are the forces that act between molecules."
+                    },
+                    {
+                        "front": "What are the five types of intermolecular forces?",
+                        "back": "1. Ion-dipole forces<br>2. Ion-induced dipole forces<br>3. Dipole-dipole forces<br>4. Dipole-induced dipole forces<br>5. Induced dipole forces"
+                    },
+                    {
+                        "front": "What are van der Waals forces?",
+                        "back": "Dipole-dipole forces, dipole-induced dipole forces and induced dipole forces are collectively called van der Waals' forces."
+                    },
+                    {
+                        "front": "What are hydrogen bonds?",
+                        "back": "Hydrogen bonds are a type of dipole-dipole force that occurs when a hydrogen atom is attached to a highly electronegative atom (oxygen, fluorine, nitrogen). A hydrogen atom on one molecule is attracted to the electronegative atom on a second molecule."
+                    },
+                    {
+                        "front": "How do intermolecular forces affect boiling points?",
+                        "back": "Substances with weak intermolecular forces will have low melting and boiling points while those with strong intermolecular forces will have high melting and boiling points."
+                    },
+                    {
+                        "front": "What is viscosity?",
+                        "back": "Viscosity is the resistance to flow of a liquid. Substances that are very viscous have larger molecules and stronger intermolecular forces than substances with smaller molecules."
+                    }
+                ]
+            },
+            {
+                "topic": "3. Ideal Gases",
+                "cards": [
+                    {
+                        "front": "What is the kinetic theory of gases?",
+                        "back": "The kinetic theory of gases states that gases are made up of constantly moving particles that have attractive forces between them."
+                    },
+                    {
+                        "front": "What is Boyle's law?",
+                        "back": "Boyle's law states that the pressure of a fixed quantity of gas is inversely proportional to the volume it occupies so long as the temperature remains constant. $pV = k$ or $p_1 V_1 = p_2 V_2$"
+                    },
+                    {
+                        "front": "What is Charles' law?",
+                        "back": "Charles' law states that the volume of an enclosed sample of gas is directly proportional to its Kelvin temperature provided the pressure and amount of gas remains constant. $\\frac{V}{T} = k$ or $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$"
+                    },
+                    {
+                        "front": "What is the general gas equation?",
+                        "back": "The general gas equation is $\\frac{pV}{T} = k$, or $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$"
+                    },
+                    {
+                        "front": "What is the ideal gas equation?",
+                        "back": "The ideal gas equation is $pV = nRT$, where R is the universal gas constant (8.314 J·K⁻¹·mol⁻¹)"
+                    },
+                    {
+                        "front": "How does a real gas differ from an ideal gas?",
+                        "back": "A real gas behaves like an ideal gas, except at high pressures and low temperatures. At low temperatures, the forces between molecules become significant and the gas will liquefy. At high pressures, the volume of the particles becomes significant."
+                    }
+                ]
+            },
+            {
+                "topic": "4. Quantitative Chemistry",
+                "cards": [
+                    {
+                        "front": "What is the molar volume of a gas at STP?",
+                        "back": "The volume of one mole of gas at STP is 22.4 dm³"
+                    },
+                    {
+                        "front": "What is the formula for concentration?",
+                        "back": "Concentration is calculated using $c = \\frac{n}{V}$, where c is concentration (in mol·dm⁻³), n is number of moles, and V is volume (in dm³)"
+                    },
+                    {
+                        "front": "What is a standard solution?",
+                        "back": "A standard solution is a solution in which the concentration is known to a high degree of precision."
+                    },
+                    {
+                        "front": "What is a limiting reagent?",
+                        "back": "A limiting reagent is a reagent that is completely used up in a chemical reaction."
+                    },
+                    {
+                        "front": "How is percent yield calculated?",
+                        "back": "Percent yield = $\\frac{\\text{actual yield}}{\\text{theoretical yield}} \\times 100$"
+                    },
+                    {
+                        "front": "What is the difference between empirical and molecular formula?",
+                        "back": "The empirical formula is the simplest formula of a compound. The molecular formula is the full formula of a compound."
+                    }
+                ]
+            },
+            {
+                "topic": "5. Energy and Chemical Changes",
+                "cards": [
+                    {
+                        "front": "What happens to energy when bonds break and form?",
+                        "back": "When bonds break, energy is absorbed and when new bonds form, energy is released."
+                    },
+                    {
+                        "front": "What is bond energy?",
+                        "back": "Bond energy is a measure of bond strength in a chemical bond. It is the amount of energy (in kJ·mol⁻¹) that is needed to break the chemical bond between two atoms."
+                    },
+                    {
+                        "front": "What is enthalpy?",
+                        "back": "Enthalpy is a measure of the total energy of a chemical system for a given pressure and is given the symbol H."
+                    },
+                    {
+                        "front": "What is an exothermic reaction?",
+                        "back": "An exothermic reaction is one that releases energy in the form of heat or light. The energy of the products is less than the energy of the reactants. ΔH is negative."
+                    },
+                    {
+                        "front": "What is an endothermic reaction?",
+                        "back": "An endothermic reaction is one that absorbs energy in the form of heat or light. The energy of the products is greater than the energy of the reactants. ΔH is positive."
+                    },
+                    {
+                        "front": "What is activation energy?",
+                        "back": "Activation energy is the minimum amount of energy that is needed to start a chemical reaction."
+                    },
+                    {
+                        "front": "What is the activated complex?",
+                        "back": "The activated complex (or transition state) is the complex that exists as the bonds in the products are forming and the bonds in the reactants are breaking. This complex exists for a very short period of time and is found when the energy of the system is at its maximum."
+                    }
+                ]
+            },
+            {
+                "topic": "6. Acids and Bases",
+                "cards": [
+                    {
+                        "front": "What is the Arrhenius definition of acids and bases?",
+                        "back": "The Arrhenius definition defines an acid as a substance that increases the concentration of hydronium ions ($\\text{H}_3\\text{O}^+$) in a solution. A base is a substance that increases the concentration of hydroxide ions ($\\text{OH}^-$) in a solution."
+                    },
+                    {
+                        "front": "What is the Bronsted-Lowry definition of acids and bases?",
+                        "back": "A Bronsted-Lowry acid is a substance that gives away protons (hydrogen cations $\\text{H}^+$), and is therefore called a proton donor. A Bronsted-Lowry base is a substance that takes up protons (hydrogen cations $\\text{H}^+$), and is therefore called a proton acceptor."
+                    },
+                    {
+                        "front": "What is an amphoteric substance?",
+                        "back": "An amphoteric substance is one that can react as either an acid or base. Water ($\\text{H}_2\\text{O}$) is an example of an amphoteric substance."
+                    },
+                    {
+                        "front": "What is an amphiprotic substance?",
+                        "back": "An amphiprotic is one that can react as either a proton donor (Bronsted-Lowry acid) or as a proton acceptor (Bronsted-Lowry base). $\\text{HCO}_3^-$ and $\\text{HSO}_4^-$ are examples of amphiprotic substances."
+                    },
+                    {
+                        "front": "What is a conjugate acid-base pair?",
+                        "back": "A conjugate acid-base pair refers to two compounds in a reaction (one reactant and one product) that transform or change into the other through the loss or gain of a proton."
+                    },
+                    {
+                        "front": "What is a neutralisation reaction?",
+                        "back": "The reaction between an acid and a base is a neutralisation reaction."
+                    },
+                    {
+                        "front": "What are indicators?",
+                        "back": "Indicators are chemical compounds that change colour depending on whether they are in an acid or in a base."
+                    },
+                    {
+                        "front": "What products are formed when an acid reacts with a metal hydroxide?",
+                        "back": "When an acid reacts with a metal hydroxide, a salt and water are formed. The salt is made up of a cation from the base and an anion from the acid."
+                    },
+                    {
+                        "front": "What products are formed when an acid reacts with a metal oxide?",
+                        "back": "When an acid reacts with a metal oxide, a salt and water are formed."
+                    },
+                    {
+                        "front": "What products are formed when an acid reacts with a metal carbonate?",
+                        "back": "When an acid reacts with a metal carbonate, a salt, water and carbon dioxide are formed."
+                    }
+                ]
+            },
+            {
+                "topic": "7. Redox Reactions",
+                "cards": [
+                    {
+                        "front": "What is oxidation?",
+                        "back": "Oxidation is the loss of electrons by a molecule, atom or ion."
+                    },
+                    {
+                        "front": "What is reduction?",
+                        "back": "Reduction is the gain of electrons by a molecule, atom or ion."
+                    },
+                    {
+                        "front": "What is a redox reaction?",
+                        "back": "A redox reaction is one involving oxidation and reduction, where there is always a change in the oxidation numbers of the elements involved. Redox reactions involve the transfer of electrons from one compound to another."
+                    },
+                    {
+                        "front": "What is an oxidation number?",
+                        "back": "An oxidation number is the charge an atom would have if it was in a compound composed of ions."
+                    },
+                    {
+                        "front": "How do you determine if a species has been oxidized or reduced?",
+                        "back": "If the oxidation number of a species becomes more positive, the species has been oxidised and if the oxidation number of a species becomes more negative, the species has been reduced."
+                    },
+                    {
+                        "front": "What is a half reaction?",
+                        "back": "A half reaction is either the oxidation or reduction reaction part of a redox reaction. In the two half-reactions for a redox reaction the number of electrons donated is exactly the same as the number of electrons accepted."
+                    },
+                    {
+                        "front": "What is a reducing agent?",
+                        "back": "An element that is oxidised is called a reducing agent."
+                    },
+                    {
+                        "front": "What is an oxidising agent?",
+                        "back": "An element that is reduced is called an oxidising agent."
+                    }
+                ]
+            },
+            {
+                "topic": "8. The Lithosphere",
+                "cards": [
+                    {
+                        "front": "What is the lithosphere?",
+                        "back": "The lithosphere is the earth's crust and upper mantle. The crust contains non-renewable fossil fuels and minerals, and renewable soil chemicals (nutrients) needed for plant life."
+                    },
+                    {
+                        "front": "What are some important mining industries in South Africa?",
+                        "back": "Gold, iron, phosphate, coal, diamond, copper, platinum, zinc, chrome, asbestos and manganese mining industries."
+                    },
+                    {
+                        "front": "What is the environmental impact of mining?",
+                        "back": "Mining operations and mineral recovery plants have environmental impacts including land disturbance, water pollution, and air pollution from dust and emissions."
+                    },
+                    {
+                        "front": "What is the purpose of using limestone in toilets?",
+                        "back": "Limestone is used in toilets to neutralize acidity and control pH levels."
+                    },
+                    {
+                        "front": "How is gold recovered from ore?",
+                        "back": "Gold is recovered by separating the finely divided gold metal in the ore by dissolving in a sodium cyanide oxygen mixture (oxidation), then recovering the gold by precipitation (Zn) (reduction)."
+                    }
+                ]
+            }
+        ];
+
+        // --- DOM Elements ---
+        const flashcardElement = document.getElementById('flashcard');
+        const cardFrontTitleElement = document.getElementById('cardFrontTitle');
+        const cardFrontContentElement = document.getElementById('cardFrontContent');
+        const cardBackTitleElement = document.getElementById('cardBackTitle');
+        const cardBackContentElement = document.getElementById('cardBackContent');
+        const prevCardBtn = document.getElementById('prevCardBtn');
+        const nextCardBtn = document.getElementById('nextCardBtn');
+        const markMasteredBtn = document.getElementById('markMasteredBtn');
+        const navigationButtons = document.getElementById('navigationButtons');
+        const flashcardStatsElement = document.getElementById('flashcardStats');
+        const selectTopicBtn = document.getElementById('selectTopicBtn');
+        const topicModal = document.getElementById('topicModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const topicGridElement = document.getElementById('topicGrid');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const resetProgressBtn = document.getElementById('resetProgressBtn');
+        const masteredProgressBar = document.getElementById('masteredProgressBar');
+        const masteredProgressContainer = document.getElementById('masteredProgressContainer');
+        const messageBox = document.getElementById('messageBox');
+
+        // --- App State ---
+        let currentTopic = null;
+        let currentCards = [];
+        let currentIndex = 0;
+        let masteredCards = {};
+
+        // --- Functions ---
+
+        // Initialize: Load topics into modal
+        function init() {
+            topicGridElement.innerHTML = '';
+            flashcardData.forEach(topicObj => {
+                const button = document.createElement('button');
+                button.classList.add('topic-button');
+                button.textContent = topicObj.topic;
+                button.addEventListener('click', () => selectTopic(topicObj.topic));
+                topicGridElement.appendChild(button);
+            });
+            loadProgress();
+        }
+
+        // Show a temporary message
+        function showMessage(text, duration = 3000) {
+            messageBox.textContent = text;
+            messageBox.classList.add('show');
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        // Select a topic
+        function selectTopic(topicName) {
+            currentTopic = topicName;
+            const topicObj = flashcardData.find(t => t.topic === topicName);
+            if (topicObj) {
+                currentCards = [...topicObj.cards];
+                currentIndex = 0;
+                if (!masteredCards[currentTopic]) {
+                    masteredCards[currentTopic] = [];
+                }
+                updateTopicButtons();
+                displayCard();
+                navigationButtons.classList.remove('hidden');
+                masteredProgressContainer.classList.remove('hidden');
+                topicModal.style.display = "none";
+                showMessage(`Topic selected: ${topicName}`);
+            }
+        }
+
+        // Update active state of topic buttons in modal
+        function updateTopicButtons() {
+            const buttons = topicGridElement.querySelectorAll('.topic-button');
+            buttons.forEach(btn => {
+                if (btn.textContent === currentTopic) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Display current card
+        function displayCard() {
+            if (!currentCards.length || !currentTopic) {
+                cardFrontTitleElement.textContent = "Welcome!";
+                cardFrontContentElement.innerHTML = "<p>Select a topic to start learning.</p>";
+                cardBackTitleElement.textContent = "Answer";
+                cardBackContentElement.innerHTML = "";
+                flashcardStatsElement.textContent = "Select a topic to begin.";
+                navigationButtons.classList.add('hidden');
+                masteredProgressContainer.classList.add('hidden');
+                 if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    MathJax.typesetPromise([cardFrontContentElement]).catch(function (err) {
+                        console.error('MathJax typesetting error: ' + err.message);
+                    });
+                }
+                return;
+            }
+
+            const card = currentCards[currentIndex];
+            cardFrontTitleElement.textContent = "Question:";
+            cardFrontContentElement.innerHTML = card.front;
+            cardBackTitleElement.textContent = "Answer:";
+            cardBackContentElement.innerHTML = card.back;
+
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([cardFrontContentElement, cardBackContentElement]).catch(function (err) {
+                    console.error('MathJax typesetting error: ' + err.message);
+                });
+            }
+
+            flashcardElement.classList.remove('is-flipped');
+            updateStats();
+            updateMarkMasteredButton();
+            saveProgress();
+        }
+
+        // Update card statistics display
+        function updateStats() {
+            if (!currentTopic || !currentCards.length) {
+                 flashcardStatsElement.textContent = "Select a topic to begin.";
+                 masteredProgressContainer.classList.add('hidden');
+                return;
+            }
+            const total = currentCards.length;
+            const masteredCount = masteredCards[currentTopic] ? masteredCards[currentTopic].length : 0;
+            flashcardStatsElement.textContent = `Topic: ${currentTopic} | Card ${currentIndex + 1} of ${total} | Mastered: ${masteredCount}/${total}`;
+            
+            const progressPercent = total > 0 ? (masteredCount / total) * 100 : 0;
+            masteredProgressBar.style.width = `${progressPercent}%`;
+            masteredProgressContainer.classList.remove('hidden');
+
+            if (masteredCount === total && total > 0) {
+                showMessage(`Congratulations! You've mastered all cards in ${currentTopic}!`, 5000);
+            }
+        }
+
+        // Flip the card
+        function flipCard() {
+            if (currentTopic && currentCards.length > 0) {
+                 flashcardElement.classList.toggle('is-flipped');
+            } else {
+                showMessage("Please select a topic first.");
+            }
+        }
+
+        // Go to next card
+        function nextCard() {
+            if (currentCards.length > 0) {
+                currentIndex = (currentIndex + 1) % currentCards.length;
+                displayCard();
+            }
+        }
+
+        // Go to previous card
+        function prevCard() {
+            if (currentCards.length > 0) {
+                currentIndex = (currentIndex - 1 + currentCards.length) % currentCards.length;
+                displayCard();
+            }
+        }
+
+        // Mark/unmark card as mastered
+        function toggleMastered() {
+            if (!currentTopic || !currentCards.length) return;
+
+            const cardIdentifier = currentCards[currentIndex].front; 
+
+            if (!masteredCards[currentTopic]) {
+                masteredCards[currentTopic] = [];
+            }
+
+            const masteredIndexInStorage = masteredCards[currentTopic].indexOf(cardIdentifier);
+
+            if (masteredIndexInStorage > -1) { 
+                masteredCards[currentTopic].splice(masteredIndexInStorage, 1);
+                showMessage("Card marked as 'Not Mastered'.");
+            } else { 
+                masteredCards[currentTopic].push(cardIdentifier);
+                showMessage("Card marked as 'Mastered'!");
+            }
+            updateMarkMasteredButton();
+            updateStats();
+            saveProgress();
+        }
+        
+        function updateMarkMasteredButton() {
+            if (!currentTopic || !currentCards.length) return;
+            const cardIdentifier = currentCards[currentIndex].front;
+            if (masteredCards[currentTopic] && masteredCards[currentTopic].includes(cardIdentifier)) {
+                markMasteredBtn.innerHTML = '<i class="fas fa-times-circle mr-2"></i>Unmark';
+                markMasteredBtn.classList.remove('btn-success');
+                markMasteredBtn.classList.add('btn-secondary');
+            } else {
+                markMasteredBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Mastered';
+                markMasteredBtn.classList.remove('btn-secondary');
+                markMasteredBtn.classList.add('btn-success');
+            }
+        }
+
+        function shuffleCards() {
+            if (!currentTopic || !currentCards.length) {
+                showMessage("Please select a topic to shuffle cards.");
+                return;
+            }
+            // Fisher-Yates shuffle algorithm
+            for (let i = currentCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]];
+            }
+            currentIndex = 0;
+            displayCard();
+            showMessage(`Cards in ${currentTopic} have been shuffled.`);
+        }
+
+        function resetTopicProgress() {
+            if (!currentTopic) {
+                showMessage("Please select a topic to reset progress.");
+                return;
+            }
+            if (confirm(`Are you sure you want to reset progress for ${currentTopic}? All 'mastered' marks for this topic will be cleared.`)) {
+                if (masteredCards[currentTopic]) {
+                    masteredCards[currentTopic] = [];
+                }
+                updateMarkMasteredButton();
+                updateStats();
+                saveProgress();
+                showMessage(`Progress for ${currentTopic} has been reset.`);
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('chemistryFlashcardsProgress', JSON.stringify(masteredCards));
+            localStorage.setItem('chemistryFlashcardsLastTopic', currentTopic || '');
+        }
+
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('chemistryFlashcardsProgress');
+            if (savedProgress) {
+                masteredCards = JSON.parse(savedProgress);
+            }
+            const lastTopic = localStorage.getItem('chemistryFlashcardsLastTopic');
+            if (lastTopic && flashcardData.some(t => t.topic === lastTopic)) {
+                selectTopic(lastTopic);
+            } else {
+                displayCard();
+            }
+        }
+
+        // --- Event Listeners ---
+        flashcardElement.addEventListener('click', flipCard);
+        prevCardBtn.addEventListener('click', prevCard);
+        nextCardBtn.addEventListener('click', nextCard);
+        markMasteredBtn.addEventListener('click', toggleMastered);
+        selectTopicBtn.addEventListener('click', () => {
+            topicModal.style.display = "flex";
+            updateTopicButtons(); 
+        });
+        closeModalBtn.addEventListener('click', () => topicModal.style.display = "none");
+        shuffleBtn.addEventListener('click', shuffleCards);
+        resetProgressBtn.addEventListener('click', resetTopicProgress);
+
+        window.addEventListener('click', (event) => {
+            if (event.target === topicModal) {
+                topicModal.style.display = "none";
+            }
+        });
+        
+        document.addEventListener('keydown', (event) => {
+            if (topicModal.style.display === "flex") return; 
+            if (event.key === 'ArrowLeft') {
+                prevCard();
+            } else if (event.key === 'ArrowRight') {
+                nextCard();
+            } else if (event.key === ' ') { 
+                event.preventDefault(); 
+                flipCard();
+            } else if (event.key.toLowerCase() === 'm') {
+                toggleMastered();
+            }
+        });
+
+        // --- Initialize App ---
+        init();
+
+    </script>
+</body>
+</html>
